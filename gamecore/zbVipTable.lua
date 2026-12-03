@@ -276,7 +276,7 @@ function zbVipTable.getVipLevelDesc(arg_6_0, arg_6_1)
 	end
 
 	if var_6_1.bgzBribery > 0 then
-		local var_6_10 = a2u(". 每日[color=0xFFB51E]团鼠大作战线索[/color]可贿赂[color=0xFFB51E]") .. var_6_1.eliteLevelResetNum .. a2u("[/color]次    ")
+		local var_6_10 = a2u(". 每日[color=0xFFB51E]团鼠大作战线索[/color]可贿赂[color=0xFFB51E]") .. var_6_1.bgzBribery .. a2u("[/color]次    ")
 
 		table.insert(var_6_0, var_6_10)
 	end
