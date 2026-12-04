@@ -44,7 +44,7 @@ function zbWsMsgHandler.WS_ActivityGm_ItemExchange_Ack(arg_6_0, arg_6_1)
 
 	g_GameData.ActivityGm.ItemExchange = arg_6_1.RetData.ItemExchange
 
-	g_GameEventMgr:sendEvent(zbGameEvent.Event_GmActivity_Ack)
+	g_GameEventMgr:sendEvent(zbGameEvent.Event_GmActivity_ItemExchange_Ack)
 end
 
 function zbWsMsgHandler.WS_ActivityGm_LimitTimeHero_Req(arg_7_0, arg_7_1)
@@ -97,7 +97,7 @@ function zbWsMsgHandler.WS_ActivityGm_LimitTimeShop_Ack(arg_12_0, arg_12_1)
 
 	g_GameData.ActivityGm.LimitTimeShop = arg_12_1.RetData.LimitTimeShop
 
-	g_GameEventMgr:sendEvent(zbGameEvent.Event_GmActivity_Ack)
+	g_GameEventMgr:sendEvent(zbGameEvent.Event_GmActivity_LimitTimeShop_Ack)
 end
 
 function zbWsMsgHandler.WS_ActivityGm_FundBuy_Req(arg_13_0)

@@ -21,6 +21,8 @@
 	Event_Pata_NextLayerAck = "Event_Pata_NextLayerAck",
 	Event_LegionWelfare_Ack = "Event_LegionWelfare_Ack",
 	Event_GmActivity_Ack = "Event_GmActivity_Ack",
+	Event_GmActivity_ItemExchange_Ack = "Event_GmActivity_ItemExchange_Ack",
+	Event_GmActivity_LimitTimeShop_Ack = "Event_GmActivity_LimitTimeShop_Ack",
 	Event_Seven_Ack = "Event_Seven_Ack",
 	Event_Update_Arena = "Event_Update_Arena",
 	Event_TreaSure_Ack = "Event_TreaSure_Ack",

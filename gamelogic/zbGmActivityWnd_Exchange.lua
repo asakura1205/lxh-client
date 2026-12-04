@@ -179,3 +179,33 @@ function var_0_1.refresh(arg_8_0)
 	arg_8_0.lbCount:setString(g_Self.kBagItemHandler:getItemCountByTemplateId(arg_8_0.exchangeInfo.TemplateId))
 	arg_8_0.exItem:refreshAward(ECommonAwardType.Item, arg_8_0.exchangeInfo.TemplateId, 0, false, false)
 end
+
+function var_0_1.refreshExchangeCounts(self)
+	if not self.tableView or not self.exchangeInfo then
+		return
+	end
+
+	local activity = g_Self.kGmActivityHandler:getExchangeInfoByActId(self.exchangeInfo.ActId)
+
+	if not activity then
+		return
+	end
+
+	self.exchangeInfo = activity
+	self.lbCount:setString(g_Self.kBagItemHandler:getItemCountByTemplateId(activity.TemplateId))
+
+	local rowsByIndex = {}
+
+	for _, row in pairs(activity.ExchangeList) do
+		rowsByIndex[row.Index] = row
+	end
+
+	for _, item in ipairs(self.items) do
+		local previous = item.exchangeInfo
+		local row = previous and rowsByIndex[previous.Index]
+
+		if row and (row.ExchangeNum ~= previous.ExchangeNum or row.LimitNum ~= previous.LimitNum) then
+			item:refreshLimit(row)
+		end
+	end
+end

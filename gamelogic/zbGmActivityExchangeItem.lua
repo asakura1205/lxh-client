@@ -115,7 +115,6 @@ function var_0_0.refresh(arg_7_0, arg_7_1, arg_7_2, arg_7_3)
 		return
 	end
 
-	arg_7_0.exchangeInfo = arg_7_1
 	arg_7_0.actId = arg_7_2
 	arg_7_0.templateId = arg_7_3
 
@@ -139,8 +138,6 @@ function var_0_0.refresh(arg_7_0, arg_7_1, arg_7_2, arg_7_3)
 
 	arg_7_0.lbMoney:setString(arg_7_1.CostDiamond)
 	arg_7_0.lbCount:setString(arg_7_1.CostNum)
-	arg_7_0.lbExchange:setVisible(arg_7_1.LimitNum ~= 0)
-	arg_7_0.lbExchange:setString(arg_7_1.LimitNum - arg_7_1.ExchangeNum .. "/" .. arg_7_1.LimitNum)
 
 	for iter_7_0 = 1, 3 do
 		arg_7_0.items[iter_7_0]:setVisible(false)
@@ -162,8 +159,19 @@ function var_0_0.refresh(arg_7_0, arg_7_1, arg_7_2, arg_7_3)
 		var_7_2 = var_7_2 + 1
 	end
 
-	arg_7_0:setGray(arg_7_1.LimitNum ~= 0 and arg_7_1.LimitNum <= arg_7_1.ExchangeNum)
-	arg_7_0.btnBuy:setEnabled(arg_7_1.LimitNum == 0 or arg_7_1.LimitNum > arg_7_1.ExchangeNum)
+	arg_7_0:refreshLimit(arg_7_1)
+end
+
+function var_0_0.refreshLimit(self, info)
+	self.exchangeInfo = info
+	local remaining = info.LimitNum - info.ExchangeNum
+	local limited = info.LimitNum ~= 0
+	local exhausted = limited and remaining <= 0
+
+	self.lbExchange:setVisible(limited)
+	self.lbExchange:setString(remaining .. "/" .. info.LimitNum)
+	self:setGray(exhausted)
+	self.btnBuy:setEnabled(not exhausted)
 end
 
 function var_0_0.onBuy(arg_8_0)

@@ -150,3 +150,32 @@ function var_0_1.refresh(arg_8_0)
 	arg_8_0.lbTime:setString(a2u(zbUtil:SprintfMMDDCh(arg_8_0.timeShopInfo.GmBaseInfo.ActStart)) .. a2u(zbUtil:SprintfHHCh(arg_8_0.timeShopInfo.GmBaseInfo.ActStart)) .. " - " .. a2u(zbUtil:SprintfMMDDCh(arg_8_0.timeShopInfo.GmBaseInfo.ActEnd)) .. a2u(zbUtil:SprintfHHCh(arg_8_0.timeShopInfo.GmBaseInfo.ActEnd)))
 	arg_8_0.lbDesc:setString(arg_8_0.timeShopInfo.GmBaseInfo.Content)
 end
+
+function var_0_1.refreshShopCounts(self)
+	if not self.tableView or not self.timeShopInfo then
+		return
+	end
+
+	local activity = g_Self.kGmActivityHandler:getTimeShopInfoByActId(self.timeShopInfo.ActId)
+
+	if not activity then
+		return
+	end
+
+	self.timeShopInfo = activity
+
+	local rowsByIndex = {}
+
+	for _, row in pairs(activity.GoodsList) do
+		rowsByIndex[row.Index] = row
+	end
+
+	for _, item in ipairs(self.items) do
+		local previous = item.goodsInfo
+		local row = previous and rowsByIndex[previous.Index]
+
+		if row and (row.ExchangeNum ~= previous.ExchangeNum or row.LimitNum ~= previous.LimitNum) then
+			item:refreshLimit(row)
+		end
+	end
+end

@@ -568,6 +568,12 @@ function zbGmActivityWnd.init(arg_3_0)
 	arg_3_0:registerEvent(arg_3_0, function()
 		arg_3_0:onDataUpdateAck()
 	end, zbGameEvent.Event_GmActivity_Ack)
+	arg_3_0:registerEvent(arg_3_0, function()
+		arg_3_0:onDataUpdateAck("refreshExchangeCounts")
+	end, zbGameEvent.Event_GmActivity_ItemExchange_Ack)
+	arg_3_0:registerEvent(arg_3_0, function()
+		arg_3_0:onDataUpdateAck("refreshShopCounts")
+	end, zbGameEvent.Event_GmActivity_LimitTimeShop_Ack)
 end
 
 function zbGmActivityWnd.refresh(arg_10_0, arg_10_1)
@@ -687,9 +693,15 @@ function zbGmActivityWnd.onFrameUpdate(arg_12_0, arg_12_1)
 	end
 end
 
-function zbGmActivityWnd.onDataUpdateAck(arg_13_0)
-	if arg_13_0.isShow and arg_13_0.modules[arg_13_0.currTab] then
-		arg_13_0.modules[arg_13_0.currTab]:refresh()
+function zbGmActivityWnd.onDataUpdateAck(self, refreshMethod)
+	local module = self.isShow and self.modules[self.currTab]
+
+	if module then
+		local refresh = module[refreshMethod or "refresh"]
+
+		if refresh then
+			refresh(module)
+		end
 	end
 end
 
